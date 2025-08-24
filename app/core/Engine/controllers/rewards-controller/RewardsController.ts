@@ -105,44 +105,6 @@ export class RewardsController extends BaseController<
   }
 
   /**
-   * Reset controller state to default
-   */
-  resetState(): void {
-    this.update(() => getRewardsControllerDefaultState());
-  }
-
-  /**
-   * Get season status for a specific season
-   * @param seasonId - The ID of the season to get status for
-   * @param subscriptionId - The subscription ID for authentication
-   * @returns The season status DTO
-   */
-  async getSeasonStatus(
-    seasonId: string,
-    subscriptionId: string,
-  ): Promise<SeasonStatusDto> {
-    return await this.messagingSystem.call(
-      'RewardsDataService:getSeasonStatus',
-      seasonId,
-      subscriptionId,
-    );
-  }
-
-  /**
-   * Get referral details for a specific subscription
-   * @param subscriptionId - The subscription ID for authentication
-   * @returns The referral details DTO
-   */
-  async getReferralDetails(
-    subscriptionId: string,
-  ): Promise<SubscriptionReferralDetailsDto> {
-    return await this.messagingSystem.call(
-      'RewardsDataService:getReferralDetails',
-      subscriptionId,
-    );
-  }
-
-  /**
    * Sign a message for rewards authentication
    */
   async #signRewardsMessage(
@@ -373,6 +335,50 @@ export class RewardsController extends BaseController<
         'RewardsController: Failed to get last authenticated account info',
       );
       throw error;
+    }
+  }
+
+  /**
+   * Reset controller state to default
+   */
+  resetState(): void {
+    this.update(() => getRewardsControllerDefaultState());
+  }
+
+  /**
+   * Get the subscription ID from the current state
+   * @returns The subscription ID if available, null otherwise
+   */
+  getSubscriptionId(): string | null {
+    return this.state.subscription?.id ?? null;
+  }
+
+  /**
+   * Update the controller state with opt-in response data
+   * @param address - The account address that was authenticated
+   * @param loginResponse - The login response containing subscription data
+   */
+  async updateStateWithOptinResponse(
+    address: string,
+    loginResponse: LoginResponseDto,
+  ): Promise<void> {
+    this.update((state) => {
+      state.lastAuthenticatedAccount = address;
+      state.lastAuthTime = Date.now();
+      state.subscription = loginResponse.subscription;
+    });
+
+    // Store the subscription token for authenticated requests
+    if (loginResponse.subscription?.id && loginResponse.sessionId) {
+      await storeSubscriptionToken(
+        loginResponse.subscription.id,
+        loginResponse.sessionId,
+      ).catch((error) => {
+        Logger.log(
+          'RewardsController: Failed to store subscription token:',
+          error,
+        );
+      });
     }
   }
 }
