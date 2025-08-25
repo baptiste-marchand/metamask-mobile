@@ -112,6 +112,37 @@ export class RewardsController extends BaseController<
   }
 
   /**
+   * Get season status for a specific season
+   * @param seasonId - The ID of the season to get status for
+   * @param subscriptionId - The subscription ID for authentication
+   * @returns The season status DTO
+   */
+  async getSeasonStatus(
+    seasonId: string,
+    subscriptionId: string,
+  ): Promise<SeasonStatusDto> {
+    return await this.messagingSystem.call(
+      'RewardsDataService:getSeasonStatus',
+      seasonId,
+      subscriptionId,
+    );
+  }
+
+  /**
+   * Get referral details for a specific subscription
+   * @param subscriptionId - The subscription ID for authentication
+   * @returns The referral details DTO
+   */
+  async getReferralDetails(
+    subscriptionId: string,
+  ): Promise<SubscriptionReferralDetailsDto> {
+    return await this.messagingSystem.call(
+      'RewardsDataService:getReferralDetails',
+      subscriptionId,
+    );
+  }
+
+  /**
    * Sign a message for rewards authentication
    */
   async #signRewardsMessage(
