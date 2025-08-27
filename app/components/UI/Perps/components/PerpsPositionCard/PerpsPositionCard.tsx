@@ -36,6 +36,8 @@ import { usePerpsLivePrices } from '../../hooks/stream';
 import PerpsTPSLBottomSheet from '../PerpsTPSLBottomSheet';
 import PerpsClosePositionBottomSheet from '../PerpsClosePositionBottomSheet';
 import PerpsTokenLogo from '../PerpsTokenLogo';
+import { usePerpsEligibility } from '../../hooks/usePerpsEligibility';
+import PerpsBottomSheetTooltip from '../PerpsBottomSheetTooltip/PerpsBottomSheetTooltip';
 
 interface PerpsPositionCardProps {
   position: Position;
@@ -56,6 +58,11 @@ const PerpsPositionCard: React.FC<PerpsPositionCardProps> = ({
 }) => {
   const { styles } = useStyles(styleSheet, {});
   const navigation = useNavigation<NavigationProp<PerpsNavigationParamList>>();
+
+  const [isEligibilityModalVisible, setIsEligibilityModalVisible] =
+    useState(false);
+
+  const { isEligible } = usePerpsEligibility();
 
   // Subscribe to live prices at the leaf level to avoid re-rendering parent components
   // Only subscribe when expanded (detailed view) to optimize performance
@@ -125,6 +132,11 @@ const PerpsPositionCard: React.FC<PerpsPositionCardProps> = ({
   };
 
   const handleClosePress = () => {
+    if (!isEligible) {
+      setIsEligibilityModalVisible(true);
+      return;
+    }
+
     DevLogger.log('PerpsPositionCard: Opening close position bottom sheet');
     setSelectedPosition(position);
     setIsClosePositionVisible(true);
@@ -138,6 +150,11 @@ const PerpsPositionCard: React.FC<PerpsPositionCardProps> = ({
   const roe = isNaN(roeValue) ? 0 : roeValue * 100;
 
   const handleEditTPSL = () => {
+    if (!isEligible) {
+      setIsEligibilityModalVisible(true);
+      return;
+    }
+
     setSelectedPosition(position);
     setIsTPSLVisible(true);
   };
@@ -399,6 +416,16 @@ const PerpsPositionCard: React.FC<PerpsPositionCardProps> = ({
             }}
             position={selectedPosition}
             isClosing={isClosing}
+          />
+        </Modal>
+      )}
+
+      {isEligibilityModalVisible && (
+        <Modal visible transparent animationType="fade">
+          <PerpsBottomSheetTooltip
+            isVisible
+            onClose={() => setIsEligibilityModalVisible(false)}
+            contentKey={'geo_block'}
           />
         </Modal>
       )}
