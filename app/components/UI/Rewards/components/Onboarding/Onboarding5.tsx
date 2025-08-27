@@ -3,9 +3,9 @@ import { SafeAreaView, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
-import Routes from '../../../../constants/navigation/Routes';
-import { useRewardsAuth } from '../../../../core/Engine/controllers/rewards-controller/hooks/useRewardsAuth';
-import { resetOnboarding } from '../../../../actions/rewardsOnboarding';
+import Routes from '../../../../../constants/navigation/Routes';
+import { useRewardsAuth } from '../../hooks/useRewardsAuth';
+import { resetOnboarding } from '../../../../../actions/rewardsOnboarding';
 import {
   Box,
   Text,
@@ -20,7 +20,7 @@ import {
   BoxFlexDirection,
   BoxJustifyContent,
 } from '@metamask/design-system-react-native';
-import TextField from '../../../../component-library/components/Form/TextField';
+import TextField from '../../../../../component-library/components/Form/TextField';
 import rewards from '../../../../images/rewards/rewards.png';
 
 const Onboarding5: React.FC = () => {

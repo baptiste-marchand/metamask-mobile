@@ -4,27 +4,6 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 // Initialize dayjs with relativeTime plugin
 dayjs.extend(relativeTime);
 
-/**
- * Formats a season end date to show time remaining until the season ends
- * @param date - The end date string (ISO format)
- * @returns Formatted string showing time remaining (e.g., "2 days", "3 hours") or status messages
- */
-export const formatSeasonEndDate = (date: string | undefined): string => {
-  if (!date) return 'Coming soon';
-
-  try {
-    const endDateTime = dayjs(date);
-    const now = dayjs();
-
-    if (endDateTime.isBefore(now)) return 'Season ended';
-
-    // Use dayjs relative time formatting
-    return `Season ends in ${endDateTime.from(now, true)}`;
-  } catch {
-    return 'Coming soon';
-  }
-};
-
 export const SOLANA_SIGNUP_NOT_SUPPORTED =
   'Signing in to Rewards with Solana accounts is not supported yet. Please use an Ethereum account instead.';
 

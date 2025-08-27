@@ -47,7 +47,7 @@ import Confirm from '../../Views/confirmations/legacy/SendFlow/Confirm';
 import { Confirm as RedesignedConfirm } from '../../Views/confirmations/components/confirm';
 import ContactForm from '../../Views/Settings/Contacts/ContactForm';
 import ActivityView from '../../Views/ActivityView';
-import RewardsNavigator from '../../Views/RewardsView/RewardsNavigator';
+import RewardsNavigator from '../../UI/Rewards/RewardsNavigator';
 import SwapsAmountView from '../../UI/Swaps';
 import SwapsQuotesView from '../../UI/Swaps/QuotesView';
 import CollectiblesDetails from '../../UI/CollectibleModal';
@@ -115,8 +115,7 @@ import CardRoutes from '../../UI/Card/routes';
 import { Send } from '../../Views/confirmations/components/send';
 import { isSendRedesignEnabled } from '../../Views/confirmations/utils/send';
 import { selectIsEvmNetworkSelected } from '../../../selectors/multichainNetworkController';
-import RewardsView from '../../UI/Rewards/Views/RewardsView';
-import ReferralRewardsView from '../../UI/Rewards/Views/RewardsReferralView';
+import { useRewardsAuth } from '../../UI/Rewards/hooks/useRewardsAuth';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -482,9 +481,7 @@ const HomeTabs = () => {
 
   const accountsLength = useSelector(selectAccountsLength);
   const isRewardsEnabled = useSelector(selectRewardsEnabledFlag);
-  const rewardsOnboardingActiveStep = useSelector(
-    selectRewardsOnboardingActiveStep,
-  );
+
   const { isOptIn } = useRewardsAuth();
 
   const chainId = useSelector((state) => {

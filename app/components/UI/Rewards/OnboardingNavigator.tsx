@@ -8,7 +8,7 @@ import {
   Onboarding3,
   Onboarding4,
   Onboarding5,
-} from './Onboarding';
+} from './components/Onboarding';
 import { selectRewardsOnboardingActiveStep } from '../../../selectors/rewardsOnboarding';
 import { OnboardingStep } from '../../../reducers/rewardsOnboarding';
 

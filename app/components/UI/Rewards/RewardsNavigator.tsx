@@ -2,11 +2,12 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useSelector } from 'react-redux';
 import Routes from '../../../constants/navigation/Routes';
-import { useRewardsAuth } from '../../../core/Engine/controllers/rewards-controller/hooks/useRewardsAuth';
+import { useRewardsAuth } from './hooks/useRewardsAuth';
 import Logger from '../../../util/Logger';
 import OnboardingNavigator from './OnboardingNavigator';
-import RewardsDashboard from './RewardsDashboard';
+import RewardsDashboard from './components/RewardsDashboard';
 import { selectRewardsOnboardingActiveStep } from '../../../selectors/rewardsOnboarding';
+import ReferralRewardsView from './Views/RewardsReferralVIew';
 
 const Stack = createStackNavigator();
 
@@ -43,11 +44,18 @@ const RewardsNavigator: React.FC<RewardsNavigatorProps> = () => {
   return (
     <Stack.Navigator initialRouteName={getInitialRoute()}>
       {isOptIn ? (
-        <Stack.Screen
-          name={Routes.REWARDS_DASHBOARD}
-          component={RewardsDashboard}
-          options={{ headerShown: false }}
-        />
+        <>
+          <Stack.Screen
+            name={Routes.REWARDS_DASHBOARD}
+            component={RewardsDashboard}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name={Routes.REFERRAL_REWARDS_VIEW}
+            component={ReferralRewardsView}
+            options={{ headerShown: true }}
+          />
+        </>
       ) : (
         <Stack.Screen
           name={Routes.REWARDS_ONBOARDING_FLOW}

@@ -3,9 +3,9 @@ import { ImageBackground, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
-import Routes from '../../../../constants/navigation/Routes';
-import { setActiveStep } from '../../../../actions/rewardsOnboarding';
-import { OnboardingStep } from '../../../../reducers/rewardsOnboarding/types';
+import Routes from '../../../../../constants/navigation/Routes';
+import { setActiveStep } from '../../../../../actions/rewardsOnboarding';
+import { OnboardingStep } from '../../../../../reducers/rewardsOnboarding/types';
 import {
   Box,
   Text,

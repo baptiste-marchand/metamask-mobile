@@ -101,8 +101,8 @@ export interface SeasonTierDto {
 export interface SeasonDto {
   id: string;
   name: string;
-  startDate: string;
-  endDate: string;
+  startDate: Date;
+  endDate: Date;
   tiers: SeasonTierDto[];
 }
 
@@ -145,6 +145,11 @@ export enum SeasonRewardType {
 export enum UnlockType {
   IMMEDIATE = 'IMMEDIATE',
   SEASON_ENDS = 'SEASON_ENDS',
+}
+
+export interface SubscriptionReferralDetailsDto {
+  referralCode: string;
+  totalReferees: number;
 }
 
 export interface RewardDto {
