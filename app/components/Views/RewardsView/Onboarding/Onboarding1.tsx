@@ -1,87 +1,94 @@
-import React from 'react';
-import { SafeAreaView } from 'react-native';
+import React, { useCallback } from 'react';
+import { ImageBackground, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
 import Routes from '../../../../constants/navigation/Routes';
-import StorageWrapper from '../../../../store/storage-wrapper';
 import { setActiveStep } from '../../../../actions/rewardsOnboarding';
 import { OnboardingStep } from '../../../../reducers/rewardsOnboarding/types';
 import {
   Box,
   Text,
   Button,
-  ButtonIcon,
   TextVariant,
   ButtonSize,
   ButtonVariant,
-  ButtonIconSize,
-  IconName,
   BoxAlignItems,
 } from '@metamask/design-system-react-native';
-import { REWARDS_ONBOARDING_COMPLETED_KEY } from '../../../../util/rewards';
+import rewardsBg1 from '../../../../images/rewards/rewards-bg-1.png';
+import rewards1 from '../../../../images/rewards/rewards-1.png';
 
 const Onboarding1: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
 
-  const handleNext = async () => {
-    // Check if onboarding was already completed
-    const isCompleted = await StorageWrapper.getItem(
-      REWARDS_ONBOARDING_COMPLETED_KEY,
-    );
+  const handleNext = useCallback(async () => {
+    dispatch(setActiveStep(OnboardingStep.STEP_2));
+    navigation.navigate(Routes.REWARDS_ONBOARDING_2);
+  }, [dispatch, navigation]);
 
-    if (isCompleted === 'true') {
-      // Jump directly to step 5 if already completed
-      dispatch(setActiveStep(OnboardingStep.STEP_5));
-      navigation.navigate(Routes.REWARDS_ONBOARDING_5);
-    } else {
-      // Normal flow - move to step 2
-      dispatch(setActiveStep(OnboardingStep.STEP_2));
-      navigation.navigate(Routes.REWARDS_ONBOARDING_2);
-    }
-  };
-
-  const handleSkip = () => {
+  const handleSkip = useCallback(() => {
+    dispatch(setActiveStep(OnboardingStep.STEP_1));
     navigation.goBack();
-  };
+  }, [dispatch, navigation]);
 
   return (
-    <SafeAreaView style={tw.style('flex-1 bg-default')}>
-      <ButtonIcon
-        size={ButtonIconSize.Lg}
-        iconName={IconName.Close}
-        onPress={handleSkip}
-        style={tw.style('absolute top-4 left-4 z-10')}
-      />
-      <Box twClassName="flex-1 px-6 mt-20">
-        <Box alignItems={BoxAlignItems.Center} twClassName="mb-10">
-          <Text
-            variant={TextVariant.DisplayLg}
-            twClassName="text-center mb-3"
-            style={tw.style('font-[MM_Poly]')}
-          >
-            Season 1 is Live
-          </Text>
-          <Text variant={TextVariant.BodyMd} twClassName="text-center">
-            Earn bonus points and perks based on your MetaMask activity, unlock
-            rewards, and advance through the levels
-          </Text>
+    <Box twClassName="flex-grow min-h-full">
+      <ImageBackground
+        source={rewardsBg1}
+        style={tw.style('flex-1')}
+        resizeMode="cover"
+      >
+        <Box twClassName="flex-1 px-6 mt-20">
+          <Box alignItems={BoxAlignItems.Center} twClassName="mb-10">
+            <Text
+              variant={TextVariant.DisplayLg}
+              twClassName="text-center text-[44px] text-white"
+              // eslint-disable-next-line react-native/no-inline-styles
+              style={{ fontFamily: 'MM Poly Regular' }}
+            >
+              Season 1
+            </Text>
+            <Text
+              variant={TextVariant.DisplayLg}
+              twClassName="text-center mb-3 text-[60px] leading-1 text-white"
+              // eslint-disable-next-line react-native/no-inline-styles
+              style={{ fontFamily: 'MM Poly Regular' }}
+            >
+              is Live
+            </Text>
+            <Text
+              variant={TextVariant.BodyMd}
+              twClassName="text-center text-white"
+            >
+              Earn bonus points and perks based on your MetaMask activity,
+              unlock rewards, and advance through the levels
+            </Text>
+          </Box>
+          <Image source={rewards1} style={tw.style('flex-1')} />
         </Box>
-      </Box>
 
-      <Box twClassName="px-6 pb-10 w-full">
-        <Button
-          variant={ButtonVariant.Primary}
-          size={ButtonSize.Lg}
-          onPress={handleNext}
-          twClassName="w-full"
-        >
-          Claim 250 points now
-        </Button>
-      </Box>
-    </SafeAreaView>
+        <Box twClassName="px-4 pb-10 gap-4">
+          <Button
+            variant={ButtonVariant.Primary}
+            size={ButtonSize.Lg}
+            onPress={handleNext}
+            twClassName="w-full bg-primary-default"
+          >
+            Claim 250 points now
+          </Button>
+          <Button
+            variant={ButtonVariant.Secondary}
+            size={ButtonSize.Lg}
+            onPress={handleSkip}
+            twClassName="w-full bg-gray-500 border-gray-500"
+          >
+            <Text twClassName="text-white">Not now</Text>
+          </Button>
+        </Box>
+      </ImageBackground>
+    </Box>
   );
 };
 

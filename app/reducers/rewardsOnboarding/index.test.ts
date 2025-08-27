@@ -4,6 +4,7 @@ import rewardsOnboardingReducer, {
 } from './index';
 import {
   setActiveStep,
+  setOnboardingComplete,
   resetOnboarding,
 } from '../../actions/rewardsOnboarding';
 import { RewardsOnboardingAction } from './types';
@@ -26,6 +27,25 @@ describe('rewardsOnboardingReducer', () => {
       expect(
         rewardsOnboardingReducer(initialRewardsOnboardingState, action),
       ).toEqual(expectedState);
+    });
+  });
+
+  describe('SET_ONBOARDING_COMPLETE', () => {
+    it('should set isOnboardingActive to false', () => {
+      const currentState = {
+        ...initialRewardsOnboardingState,
+        isOnboardingActive: true,
+        activeStep: OnboardingStep.STEP_3,
+      };
+      const action = setOnboardingComplete();
+      const expectedState = {
+        ...currentState,
+        isOnboardingActive: false,
+      };
+
+      expect(rewardsOnboardingReducer(currentState, action)).toEqual(
+        expectedState,
+      );
     });
   });
 

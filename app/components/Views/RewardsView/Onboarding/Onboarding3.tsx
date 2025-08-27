@@ -1,5 +1,5 @@
-import React from 'react';
-import { SafeAreaView } from 'react-native';
+import React, { useCallback } from 'react';
+import { SafeAreaView, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
@@ -20,24 +20,22 @@ import {
   BoxJustifyContent,
   BoxFlexDirection,
 } from '@metamask/design-system-react-native';
+import rewardsBg3 from '../../../../images/rewards/rewards-bg-3.png';
 
 const Onboarding3: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
 
-  const handleNext = () => {
-    // Update Redux state to step 4
+  const handleNext = useCallback(() => {
     dispatch(setActiveStep(OnboardingStep.STEP_4));
     navigation.navigate(Routes.REWARDS_ONBOARDING_4);
-  };
+  }, [dispatch, navigation]);
 
-  const handleSkip = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{ name: Routes.WALLET.HOME }],
-    });
-  };
+  const handleSkip = useCallback(() => {
+    dispatch(setActiveStep(OnboardingStep.STEP_2));
+    navigation.goBack();
+  }, [dispatch, navigation]);
 
   return (
     <SafeAreaView style={tw.style('flex-1 bg-default')}>
@@ -58,7 +56,15 @@ const Onboarding3: React.FC = () => {
         <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
         <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
       </Box>
-      <Box twClassName="flex-1 px-6 mt-[420px]">
+      <Box
+        twClassName="w-full h-100 my-10"
+        justifyContent={BoxJustifyContent.Center}
+        alignItems={BoxAlignItems.Center}
+        flexDirection={BoxFlexDirection.Column}
+      >
+        <Image source={rewardsBg3} style={tw.style('h-full w-full')} />
+      </Box>
+      <Box twClassName="flex-1 px-4">
         <Text variant={TextVariant.HeadingLg} twClassName="text-center mb-3">
           Level Up for Bigger Perks
         </Text>
@@ -66,13 +72,12 @@ const Onboarding3: React.FC = () => {
           variant={TextVariant.BodyMd}
           twClassName="text-center text-alternative"
         >
-          Hit points milestones to unlock new rewards. Each level brings better
-          benefits—like 50% off perps fees, exclusive token allocations, and
-          even a free MetaMask Metal Card.
+          Hit points milestones to get perks like 50% off perps fees, exclusive
+          tokens, and a free MetaMask Metal Card.
         </Text>
       </Box>
 
-      <Box twClassName="px-6 pb-10 gap-4">
+      <Box twClassName="p-4 gap-4">
         <Button
           variant={ButtonVariant.Primary}
           size={ButtonSize.Lg}
@@ -80,14 +85,6 @@ const Onboarding3: React.FC = () => {
           twClassName="w-full"
         >
           Continue
-        </Button>
-        <Button
-          variant={ButtonVariant.Secondary}
-          size={ButtonSize.Lg}
-          onPress={handleSkip}
-          twClassName="w-full"
-        >
-          Not now
         </Button>
       </Box>
     </SafeAreaView>

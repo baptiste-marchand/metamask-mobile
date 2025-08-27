@@ -104,7 +104,6 @@ import {
   selectPerpsEnabledFlag,
 } from '../../UI/Perps';
 import { selectRewardsEnabledFlag } from '../../../selectors/featureFlagController/rewards';
-import { selectOnboardingState } from '../../../selectors/rewardscontroller';
 import PerpsPositionTransactionView from '../../UI/Perps/Views/PerpsTransactionsView/PerpsPositionTransactionView';
 import PerpsOrderTransactionView from '../../UI/Perps/Views/PerpsTransactionsView/PerpsOrderTransactionView';
 import PerpsFundingTransactionView from '../../UI/Perps/Views/PerpsTransactionsView/PerpsFundingTransactionView';
@@ -483,6 +482,10 @@ const HomeTabs = () => {
 
   const accountsLength = useSelector(selectAccountsLength);
   const isRewardsEnabled = useSelector(selectRewardsEnabledFlag);
+  const rewardsOnboardingActiveStep = useSelector(
+    selectRewardsOnboardingActiveStep,
+  );
+  const { isOptIn } = useRewardsAuth();
 
   const chainId = useSelector((state) => {
     const providerConfig = selectProviderConfig(state);
@@ -583,6 +586,12 @@ const HomeTabs = () => {
   }, []);
 
   const renderTabBar = ({ state, descriptors, navigation }) => {
+    const currentRoute = state.routes[state.index];
+    // Hide tab bar for rewards onboarding splash screen
+    if (currentRoute.name === Routes.REWARDS_VIEW && !isOptIn) {
+      return null;
+    }
+
     if (isKeyboardHidden) {
       return (
         <TabBar

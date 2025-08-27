@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView } from 'react-native';
+import { SafeAreaView, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
@@ -18,8 +18,10 @@ import {
   IconName,
   BoxAlignItems,
   BoxFlexDirection,
+  BoxJustifyContent,
 } from '@metamask/design-system-react-native';
 import TextField from '../../../../component-library/components/Form/TextField';
+import rewards from '../../../../images/rewards/rewards.png';
 
 const Onboarding5: React.FC = () => {
   const navigation = useNavigation();
@@ -35,9 +37,6 @@ const Onboarding5: React.FC = () => {
       index: 0,
       routes: [{ name: Routes.WALLET.HOME }],
     });
-
-    // Debug: Clear onboarding completed flag
-    // StorageWrapper.clearAll();
   };
 
   return (
@@ -48,35 +47,47 @@ const Onboarding5: React.FC = () => {
         onPress={handleSkip}
         style={tw.style('absolute top-4 left-4 z-10')}
       />
+      <Box
+        flexDirection={BoxFlexDirection.Row}
+        justifyContent={BoxJustifyContent.Center}
+        alignItems={BoxAlignItems.Center}
+        twClassName="mt-8"
+      >
+        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
+        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
+        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
+        <Box twClassName="w-7 h-2 rounded-md bg-text-default mx-1" />
+      </Box>
 
-      <Box alignItems={BoxAlignItems.Center} twClassName="flex-1 px-6 pt-15">
+      <Box alignItems={BoxAlignItems.Center} twClassName="flex-1 px-4 pt-15">
         {/* Placeholder Image */}
-        <Box twClassName="w-25 h-25 bg-text-default rounded-lg mb-6" />
+        <Box twClassName="w-25 h-25 mb-6">
+          <Image source={rewards} style={tw.style('w-full h-full')} />
+        </Box>
 
         {/* Title */}
         <Text variant={TextVariant.HeadingLg} twClassName="text-center mb-6">
-          You&apos;ve unlocked 250 points!
+          You unlocked 250 points!
         </Text>
 
         {/* Points Display */}
         <Box
           flexDirection={BoxFlexDirection.Row}
           alignItems={BoxAlignItems.Center}
-          twClassName="w-full mb-45 border border-muted rounded-lg px-4 py-3 justify-between"
+          twClassName="w-full mb-16 border border-muted rounded-lg px-4 py-3 justify-between"
         >
+          <Text variant={TextVariant.BodyMd} twClassName="text-alternative">
+            Sign-up bonus
+          </Text>
           <Box
             flexDirection={BoxFlexDirection.Row}
             alignItems={BoxAlignItems.Center}
             twClassName="gap-2"
           >
-            <ButtonIcon size={ButtonIconSize.Sm} iconName={IconName.Edit} />
             <Text variant={TextVariant.BodyMd} twClassName="font-bold">
               250 points
             </Text>
           </Box>
-          <Text variant={TextVariant.BodyMd} twClassName="text-alternative">
-            Sign-up bonus
-          </Text>
         </Box>
 
         {/* Referral Code Input */}
@@ -85,42 +96,30 @@ const Onboarding5: React.FC = () => {
             placeholder="Enter referral code (optional)"
             value={referralCode}
             onChangeText={setReferralCode}
+            style={tw.style('py-6 bg-background-pressed')}
           />
-        </Box>
-
-        {/* Caption */}
-        <Box alignItems={BoxAlignItems.Start} twClassName="w-full mb-8">
-          <Text
-            variant={TextVariant.BodySm}
-            twClassName="text-alternative text-left"
-          >
-            Got a code? Drop it in. Otherwise, skip ahead.
-          </Text>
-        </Box>
-
-        {/* Terms */}
-        <Box twClassName="w-full mb-6 px-4 py-3 bg-muted rounded-lg">
-          <Text variant={TextVariant.BodyMd} twClassName="font-bold mb-2">
-            On-chain tracking
-          </Text>
-          <Text
-            variant={TextVariant.BodySm}
-            twClassName="text-alternative leading-5"
-          >
-            By joining, you agree to on-chain tracking for automatic rewards.
-          </Text>
         </Box>
       </Box>
 
-      <Box twClassName="px-6 pb-10">
+      <Box twClassName="p-4">
         <Button
           variant={ButtonVariant.Primary}
           size={ButtonSize.Lg}
           onPress={optin}
           twClassName="w-full"
         >
-          Claim my 250 points now
+          Claim points
         </Button>
+        <Text
+          variant={TextVariant.BodySm}
+          twClassName="text-alternative text-center mt-3"
+        >
+          Joining means we’ll track your on-chain activity to reward you
+          automatically.{' '}
+          <Text variant={TextVariant.BodySm} twClassName="text-primary-default">
+            Learn more.
+          </Text>
+        </Text>
       </Box>
     </SafeAreaView>
   );

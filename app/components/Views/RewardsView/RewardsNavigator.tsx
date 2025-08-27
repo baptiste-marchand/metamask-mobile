@@ -6,7 +6,7 @@ import { useRewardsAuth } from '../../../core/Engine/controllers/rewards-control
 import Logger from '../../../util/Logger';
 import OnboardingNavigator from './OnboardingNavigator';
 import RewardsDashboard from './RewardsDashboard';
-import { selectActiveStep } from '../../../selectors/rewardsOnboarding';
+import { selectRewardsOnboardingActiveStep } from '../../../selectors/rewardsOnboarding';
 
 const Stack = createStackNavigator();
 
@@ -18,7 +18,7 @@ const RewardsNavigator: React.FC<RewardsNavigatorProps> = () => {
   const { isOptIn, isLoading, currentAccount, subscription } = useRewardsAuth();
 
   // Get onboarding state
-  const activeStep = useSelector(selectActiveStep);
+  const activeStep = useSelector(selectRewardsOnboardingActiveStep);
 
   // Show loading state or a loading component while checking auth
   if (isLoading) {

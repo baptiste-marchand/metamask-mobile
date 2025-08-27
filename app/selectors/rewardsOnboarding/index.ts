@@ -9,7 +9,7 @@ const getRewardsOnboardingState = (state: RootState) => state.rewardsOnboarding;
 /**
  * Selector to get the active onboarding step
  */
-export const selectActiveStep = createSelector(
+export const selectRewardsOnboardingActiveStep = createSelector(
   [getRewardsOnboardingState],
   (rewardsOnboarding) => rewardsOnboarding.activeStep,
 );
