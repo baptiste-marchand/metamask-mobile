@@ -4,8 +4,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
 import Routes from '../../../../../constants/navigation/Routes';
-import { setActiveStep } from '../../../../../actions/rewardsOnboarding';
-import { OnboardingStep } from '../../../../../reducers/rewardsOnboarding/types';
+import { setOnboardingActiveStep } from '../../../../../actions/rewardsOnboarding';
+import { OnboardingStep } from '../../../../../reducers/rewards/types';
 import {
   Box,
   Text,
@@ -24,12 +24,12 @@ const Onboarding1: React.FC = () => {
   const tw = useTailwind();
 
   const handleNext = useCallback(async () => {
-    dispatch(setActiveStep(OnboardingStep.STEP_2));
+    dispatch(setOnboardingActiveStep(OnboardingStep.STEP_2));
     navigation.navigate(Routes.REWARDS_ONBOARDING_2);
   }, [dispatch, navigation]);
 
   const handleSkip = useCallback(() => {
-    dispatch(setActiveStep(OnboardingStep.STEP_1));
+    dispatch(setOnboardingActiveStep(OnboardingStep.STEP_1));
     navigation.goBack();
   }, [dispatch, navigation]);
 

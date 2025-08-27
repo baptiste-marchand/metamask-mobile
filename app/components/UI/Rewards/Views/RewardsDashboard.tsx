@@ -26,7 +26,7 @@ import { Alert } from 'react-native';
 import { useRewardsStore } from '../hooks';
 import { RewardsTab } from '../../../../reducers/rewards/types';
 
-const RewardsView: React.FC = () => {
+const RewardsDashboard: React.FC = () => {
   const tw = useTailwind();
   const navigation = useNavigation();
   const { colors } = useTheme();
@@ -168,4 +168,4 @@ const RewardsView: React.FC = () => {
   );
 };
 
-export default RewardsView;
+export default RewardsDashboard;

@@ -3,8 +3,8 @@ import { SafeAreaView, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
-import { setActiveStep } from '../../../../../actions/rewardsOnboarding';
-import { OnboardingStep } from '../../../../../reducers/rewardsOnboarding/types';
+import { setOnboardingActiveStep } from '../../../../../actions/rewardsOnboarding';
+import { OnboardingStep } from '../../../../../reducers/rewards/types';
 import Routes from '../../../../../constants/navigation/Routes';
 import {
   Box,
@@ -20,20 +20,20 @@ import {
   BoxJustifyContent,
   BoxFlexDirection,
 } from '@metamask/design-system-react-native';
-import rewardsBg2 from '../../../../images/rewards/rewards-bg-2.png';
+import rewardsBg4 from '../../../../images/rewards/rewards-bg-4.png';
 
-const Onboarding2: React.FC = () => {
+const Onboarding4: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
 
-  const handleNext = useCallback(() => {
-    dispatch(setActiveStep(OnboardingStep.STEP_3));
-    navigation.navigate(Routes.REWARDS_ONBOARDING_3);
+  const handleNext = useCallback(async () => {
+    dispatch(setOnboardingActiveStep(OnboardingStep.STEP_5));
+    navigation.navigate(Routes.REWARDS_ONBOARDING_5);
   }, [dispatch, navigation]);
 
   const handleSkip = useCallback(() => {
-    dispatch(setActiveStep(OnboardingStep.STEP_1));
+    dispatch(setOnboardingActiveStep(OnboardingStep.STEP_3));
     navigation.goBack();
   }, [dispatch, navigation]);
 
@@ -51,9 +51,9 @@ const Onboarding2: React.FC = () => {
         alignItems={BoxAlignItems.Center}
         twClassName="mt-8"
       >
+        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
+        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
         <Box twClassName="w-7 h-2 rounded-md bg-text-default mx-1" />
-        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
-        <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
         <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
       </Box>
       <Box
@@ -62,19 +62,18 @@ const Onboarding2: React.FC = () => {
         alignItems={BoxAlignItems.Center}
         flexDirection={BoxFlexDirection.Column}
       >
-        <Image source={rewardsBg2} style={tw.style('h-full w-full')} />
+        <Image source={rewardsBg4} style={tw.style('h-full w-full')} />
       </Box>
-
       <Box twClassName="flex-1 px-4">
         <Text variant={TextVariant.HeadingLg} twClassName="text-center mb-3">
-          Earn Points on Every Trade
+          Exclusive Seasonal Rewards
         </Text>
         <Text
           variant={TextVariant.BodyMd}
           twClassName="text-center text-alternative"
         >
-          Every swap and perps trade in MetaMask earns you points. No sign-up,
-          no extra steps.
+          Each season brings new perks. Join in, compete, and claim what you can
+          before time runs out.
         </Text>
       </Box>
 
@@ -92,4 +91,4 @@ const Onboarding2: React.FC = () => {
   );
 };
 
-export default Onboarding2;
+export default Onboarding4;

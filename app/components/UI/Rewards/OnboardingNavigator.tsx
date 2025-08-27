@@ -8,14 +8,15 @@ import {
   Onboarding3,
   Onboarding4,
   Onboarding5,
-} from './components/Onboarding';
-import { selectRewardsOnboardingActiveStep } from '../../../selectors/rewardsOnboarding';
-import { OnboardingStep } from '../../../reducers/rewardsOnboarding';
+} from './Views/Onboarding';
+
+import { OnboardingStep } from '../../../reducers/rewards/types';
+import { selectOnboardingActiveStep } from '../../../reducers/rewards/selectors';
 
 const Stack = createStackNavigator();
 
 const OnboardingNavigator: React.FC = () => {
-  const activeStep = useSelector(selectRewardsOnboardingActiveStep);
+  const activeStep = useSelector(selectOnboardingActiveStep);
 
   const getInitialRoute = () => {
     switch (activeStep) {
