@@ -28,5 +28,9 @@ export const handleRewardsErrorMessage = (error: unknown) => {
   if (message.includes('No keyring found')) {
     return SOLANA_SIGNUP_NOT_SUPPORTED;
   }
+
+  if (message.includes('data service not available')) {
+    return 'Service is not available at the moment. Please try again shortly.';
+  }
   return message;
 };

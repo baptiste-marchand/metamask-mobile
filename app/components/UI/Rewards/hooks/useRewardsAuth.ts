@@ -5,9 +5,9 @@ import { selectSelectedInternalAccountAddress } from '../../../../selectors/acco
 import { selectRewardsSubscription } from '../../../../selectors/rewardscontroller';
 import { handleRewardsErrorMessage } from '../utils';
 import Engine from '../../../../core/Engine';
-import DevLogger from '../../../../core/SDKConnect/utils/DevLogger';
 import { getSubscriptionToken } from '../../../../core/Engine/controllers/rewards-controller/utils/multi-subscription-token-vault';
 import type { SubscriptionDto } from '../../../../core/Engine/controllers/rewards-controller/types';
+import Logger from '../../../../util/Logger';
 
 export interface UseRewardsAuthResult {
   /**
@@ -59,7 +59,7 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
 
   // Reusable function to check authentication state
   const checkAuthState = useCallback(async () => {
-    DevLogger.log('Rewards: Checking auth state');
+    Logger.log('Rewards: Checking auth state');
     if (!address) {
       setIsAuthenticated(false);
       setIsAuthenticating(false);
@@ -71,14 +71,14 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
 
       if (currentSubscriptionId) {
         const tokenResult = await getSubscriptionToken(currentSubscriptionId);
-        DevLogger.log('Rewards: Token result', tokenResult);
+        Logger.log('Rewards: Token result', tokenResult);
         setIsAuthenticated(tokenResult.success && !!tokenResult.token);
       } else {
         setIsAuthenticated(false);
       }
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-      DevLogger.log('Rewards: Failed to check auth state', errorMessage);
+      Logger.log('Rewards: Failed to check auth state', errorMessage);
       setIsAuthenticated(false);
     } finally {
       setIsAuthenticating(false);
@@ -87,7 +87,7 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
 
   const handleOptin = useCallback(async () => {
     if (!address) {
-      DevLogger.log('Rewards: No address available for optin');
+      Logger.log('Rewards: No address available for optin');
       return;
     }
 
@@ -95,8 +95,8 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
       setOptinLoading(true);
       setOptinError(null);
 
-      DevLogger.log('Rewards: Starting optin process', {
-        address: address.substring(0, 8) + '...',
+      Logger.log('Rewards: Starting optin process', {
+        address,
       });
 
       // Use rewards data service directly
@@ -105,7 +105,7 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
         throw new Error('Rewards data service not available');
       }
 
-      DevLogger.log('Rewards: Generating challenge...');
+      Logger.log('Rewards: Generating challenge...');
       const challengeResponse = await rewardsDataService.generateChallenge({
         address,
       });
@@ -128,17 +128,17 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
           from: address,
         });
 
-      DevLogger.log('Rewards: Submitting optin with signature...');
+      Logger.log('Rewards: Submitting optin with signature...');
       await rewardsDataService.optin({
         challengeId: challengeResponse.id,
         signature,
       });
 
-      DevLogger.log('Rewards: Optin successful, checking auth state...');
+      Logger.log('Rewards: Optin successful, checking auth state...');
       checkAuthState();
     } catch (error) {
       const errorMessage = handleRewardsErrorMessage(error);
-      DevLogger.log('Rewards: Optin failed', errorMessage);
+      Logger.log('Rewards: Optin failed', errorMessage);
       setOptinError(errorMessage);
     } finally {
       setOptinLoading(false);
@@ -157,7 +157,7 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      DevLogger.log('Rewards: Logout failed', errorMessage);
+      Logger.log('Rewards: Logout failed', errorMessage);
     } finally {
       setLogoutLoading(false);
     }

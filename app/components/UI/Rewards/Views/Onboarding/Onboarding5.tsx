@@ -22,13 +22,17 @@ import {
 import TextField from '../../../../../component-library/components/Form/TextField';
 import rewards from '../../../../../images/rewards/rewards.png';
 import { resetOnboarding } from '../../../../../actions/rewards';
+import BannerAlert from '../../../../../component-library/components/Banners/Banner/variants/BannerAlert';
+import { BannerAlertSeverity } from '../../../../../component-library/components/Banners/Banner';
+import Logger from '../../../../../util/Logger';
 
 const Onboarding5: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
-  const { optin } = useRewardsAuth();
+  const { optin, optinError } = useRewardsAuth();
   const [referralCode, setReferralCode] = useState('');
+  Logger.log('Rewards optinError', optinError);
 
   const handleSkip = () => {
     // Reset onboarding state so we can jump from step 1 to 5 next time
@@ -51,7 +55,7 @@ const Onboarding5: React.FC = () => {
         flexDirection={BoxFlexDirection.Row}
         justifyContent={BoxJustifyContent.Center}
         alignItems={BoxAlignItems.Center}
-        twClassName="mt-8"
+        twClassName="my-8"
       >
         <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
         <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
@@ -59,7 +63,17 @@ const Onboarding5: React.FC = () => {
         <Box twClassName="w-7 h-2 rounded-md bg-text-default mx-1" />
       </Box>
 
-      <Box alignItems={BoxAlignItems.Center} twClassName="flex-1 px-4 pt-15">
+      {/* Error */}
+      <Box alignItems={BoxAlignItems.Center} twClassName="mb-4 min-h-20">
+        {optinError && (
+          <BannerAlert
+            severity={BannerAlertSeverity.Error}
+            description={optinError}
+          />
+        )}
+      </Box>
+
+      <Box alignItems={BoxAlignItems.Center} twClassName="flex-1 px-4 mt-2">
         {/* Placeholder Image */}
         <Box twClassName="w-25 h-25 mb-6">
           <Image source={rewards} style={tw.style('w-full h-full')} />
