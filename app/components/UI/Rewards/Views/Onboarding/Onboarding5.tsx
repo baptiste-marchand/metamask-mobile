@@ -5,7 +5,6 @@ import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
 import Routes from '../../../../../constants/navigation/Routes';
 import { useRewardsAuth } from '../../hooks/useRewardsAuth';
-import { resetOnboarding } from '../../../../../actions/rewardsOnboarding';
 import {
   Box,
   Text,
@@ -21,7 +20,8 @@ import {
   BoxJustifyContent,
 } from '@metamask/design-system-react-native';
 import TextField from '../../../../../component-library/components/Form/TextField';
-import rewards from '../../../../images/rewards/rewards.png';
+import rewards from '../../../../../images/rewards/rewards.png';
+import { resetOnboarding } from '../../../../../actions/rewards';
 
 const Onboarding5: React.FC = () => {
   const navigation = useNavigation();

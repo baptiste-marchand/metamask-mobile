@@ -4,7 +4,6 @@ import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
 import Routes from '../../../../../constants/navigation/Routes';
-import { setOnboardingActiveStep } from '../../../../../actions/rewardsOnboarding';
 import { OnboardingStep } from '../../../../../reducers/rewards/types';
 import {
   Box,
@@ -15,8 +14,9 @@ import {
   ButtonVariant,
   BoxAlignItems,
 } from '@metamask/design-system-react-native';
-import rewardsBg1 from '../../../../images/rewards/rewards-bg-1.png';
-import rewards1 from '../../../../images/rewards/rewards-1.png';
+import rewardsBg1 from '../../../../../images/rewards/rewards-bg-1.png';
+import rewards1 from '../../../../../images/rewards/rewards-1.png';
+import { setOnboardingActiveStep } from '../../../../../actions/rewards';
 
 const Onboarding1: React.FC = () => {
   const navigation = useNavigation();

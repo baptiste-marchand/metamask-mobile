@@ -3,7 +3,6 @@ import { SafeAreaView, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
-import { setOnboardingActiveStep } from '../../../../../actions/rewardsOnboarding';
 import { OnboardingStep } from '../../../../../reducers/rewards/types';
 import Routes from '../../../../../constants/navigation/Routes';
 import {
@@ -20,12 +19,16 @@ import {
   BoxJustifyContent,
   BoxFlexDirection,
 } from '@metamask/design-system-react-native';
-import rewardsBg2 from '../../../../images/rewards/rewards-bg-2.png';
+import rewardsOnboarding1 from '../../../../../images/rewards/rewards-onboarding-1.png';
+import RewardsBg2 from '../../../../../images/rewards/rewards-bg-2.svg';
+import { setOnboardingActiveStep } from '../../../../../actions/rewards';
+import { useTheme } from '../../../../../util/theme';
 
 const Onboarding2: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
+  const { colors } = useTheme();
 
   const handleNext = useCallback(() => {
     dispatch(setOnboardingActiveStep(OnboardingStep.STEP_3));
@@ -57,12 +60,23 @@ const Onboarding2: React.FC = () => {
         <Box twClassName="w-2 h-2 rounded-md bg-text-alternative mx-1" />
       </Box>
       <Box
-        twClassName="w-full h-100 my-10"
+        twClassName="w-full h-100 my-10 relative"
         justifyContent={BoxJustifyContent.Center}
         alignItems={BoxAlignItems.Center}
         flexDirection={BoxFlexDirection.Column}
       >
-        <Image source={rewardsBg2} style={tw.style('h-full w-full')} />
+        {/* Background layer */}
+        <RewardsBg2
+          name="rewards-bg-2"
+          fill={colors.background.muted}
+          style={tw.style('absolute inset-0 w-full h-full')}
+        />
+        {/* Foreground layer */}
+        <Image
+          source={rewardsOnboarding1}
+          style={tw.style('flex-1 z-10')}
+          resizeMode="contain"
+        />
       </Box>
 
       <Box twClassName="flex-1 px-4">

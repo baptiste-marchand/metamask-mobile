@@ -5,9 +5,9 @@ import Routes from '../../../constants/navigation/Routes';
 import { useRewardsAuth } from './hooks/useRewardsAuth';
 import Logger from '../../../util/Logger';
 import OnboardingNavigator from './OnboardingNavigator';
-import ReferralRewardsView from './Views/RewardsReferralVIew';
 import RewardsDashboard from './Views/RewardsDashboard';
 import { selectOnboardingActiveStep } from '../../../reducers/rewards/selectors';
+import ReferralRewardsView from './Views/RewardsReferralView';
 
 const Stack = createStackNavigator();
 
