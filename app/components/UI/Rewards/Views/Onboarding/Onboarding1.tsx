@@ -52,10 +52,10 @@ const Onboarding1: React.FC = () => {
         resizeMode="cover"
       >
         <Box twClassName="flex-1 px-6 mt-20">
-          <Box alignItems={BoxAlignItems.Center} twClassName="mb-10">
+          <Box alignItems={BoxAlignItems.Start} twClassName="mb-10">
             <Text
               variant={TextVariant.DisplayLg}
-              twClassName="text-center text-[44px] text-white"
+              twClassName="text-center text-[50px] leading-1 text-white"
               // eslint-disable-next-line react-native/no-inline-styles
               style={{ fontFamily: 'MM Poly Regular' }}
             >
@@ -63,7 +63,7 @@ const Onboarding1: React.FC = () => {
             </Text>
             <Text
               variant={TextVariant.DisplayLg}
-              twClassName="text-center mb-3 text-[60px] leading-1 text-white"
+              twClassName="text-center mb-3 text-[68px] leading-1 text-white"
               // eslint-disable-next-line react-native/no-inline-styles
               style={{ fontFamily: 'MM Poly Regular' }}
             >

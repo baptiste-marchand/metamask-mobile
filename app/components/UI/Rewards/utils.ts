@@ -30,7 +30,7 @@ export const handleRewardsErrorMessage = (error: unknown) => {
   }
 
   if (
-    message.includes('data service not available') ||
+    message.includes('not available') ||
     message.includes('Network request failed')
   ) {
     return 'Service is not available at the moment. Please try again shortly.';

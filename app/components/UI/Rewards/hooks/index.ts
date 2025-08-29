@@ -23,3 +23,6 @@ export type { UseReferralDetailsResult } from './useReferralDetails';
 
 export { useRewardsGeoLocation } from './useRewardsGeoLocation';
 export type { UseRewardsGeoLocationResult } from './useRewardsGeoLocation';
+
+export { useValidateReferralCode } from './useValidateReferralCode';
+export type { UseValidateReferralCodeResult } from './useValidateReferralCode';

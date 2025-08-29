@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
-import { SafeAreaView, Image } from 'react-native';
+import React from 'react';
+import { SafeAreaView, Image, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { useTailwind } from '@metamask/design-system-twrnc-preset';
 import Routes from '../../../../../constants/navigation/Routes';
 import { useRewardsAuth } from '../../hooks/useRewardsAuth';
+import { useValidateReferralCode } from '../../hooks/useValidateReferralCode';
 import {
   Box,
   Text,
@@ -19,18 +20,23 @@ import {
   BoxFlexDirection,
   BoxJustifyContent,
 } from '@metamask/design-system-react-native';
-import TextField from '../../../../../component-library/components/Form/TextField';
 import rewards from '../../../../../images/rewards/rewards.png';
 import { resetOnboarding } from '../../../../../actions/rewards';
 import BannerAlert from '../../../../../component-library/components/Banners/Banner/variants/BannerAlert';
 import { BannerAlertSeverity } from '../../../../../component-library/components/Banners/Banner';
+import TextField from '../../../../../component-library/components/Form/TextField';
 
 const Onboarding5: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
   const { optin, optinError } = useRewardsAuth();
-  const [referralCode, setReferralCode] = useState('');
+  const {
+    referralCode,
+    error: referralCodeError,
+    setReferralCode: handleReferralCodeChange,
+    isValidating: isValidatingReferralCode,
+  } = useValidateReferralCode();
 
   const handleSkip = () => {
     // Reset onboarding state so we can jump from step 1 to 5 next time
@@ -107,9 +113,30 @@ const Onboarding5: React.FC = () => {
           <TextField
             placeholder="Enter referral code (optional)"
             value={referralCode}
-            onChangeText={setReferralCode}
-            style={tw.style('py-6 bg-background-pressed')}
+            onChangeText={handleReferralCodeChange}
+            style={tw.style(
+              `py-6 bg-background-pressed ${
+                referralCodeError && `border-1 border-error-default`
+              }`,
+            )}
           />
+          {/* End accessory is not working */}
+          {isValidatingReferralCode ? (
+            <Box
+              alignItems={BoxAlignItems.End}
+              twClassName="w-full pr-2 mt-[-34px]"
+            >
+              <ActivityIndicator />
+            </Box>
+          ) : null}
+          {referralCodeError ? (
+            <Text
+              variant={TextVariant.BodySm}
+              twClassName="text-error-default mt-2"
+            >
+              {referralCodeError}
+            </Text>
+          ) : null}
         </Box>
       </Box>
 
@@ -119,6 +146,7 @@ const Onboarding5: React.FC = () => {
           size={ButtonSize.Lg}
           onPress={optin}
           twClassName="w-full"
+          disabled={Boolean(referralCodeError)}
         >
           Claim points
         </Button>
@@ -126,7 +154,7 @@ const Onboarding5: React.FC = () => {
           variant={TextVariant.BodySm}
           twClassName="text-alternative text-center mt-3"
         >
-          Joining means we’ll track your on-chain activity to reward you
+          Joining means we&apos;ll track your on-chain activity to reward you
           automatically.{' '}
           <Text variant={TextVariant.BodySm} twClassName="text-primary-default">
             Learn more.
