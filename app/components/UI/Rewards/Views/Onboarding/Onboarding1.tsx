@@ -17,16 +17,27 @@ import {
 import rewardsBg1 from '../../../../../images/rewards/rewards-bg-1.png';
 import rewards1 from '../../../../../images/rewards/rewards-1.png';
 import { setOnboardingActiveStep } from '../../../../../actions/rewards';
+import { useRewardsStore } from '../../hooks';
 
 const Onboarding1: React.FC = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const tw = useTailwind();
+  const { isBlocked } = useRewardsStore();
 
   const handleNext = useCallback(async () => {
+    if (isBlocked) {
+      navigation.navigate(Routes.MODAL.REWARDS_ERROR_MODAL, {
+        title: 'Region not supported',
+        description:
+          'Rewards are not supported in your region yet. We are working on expanding access, so check back later.',
+        dismissLabel: 'Got it',
+      });
+      return;
+    }
     dispatch(setOnboardingActiveStep(OnboardingStep.STEP_2));
     navigation.navigate(Routes.REWARDS_ONBOARDING_2);
-  }, [dispatch, navigation]);
+  }, [dispatch, navigation, isBlocked]);
 
   const handleSkip = useCallback(() => {
     dispatch(setOnboardingActiveStep(OnboardingStep.STEP_1));

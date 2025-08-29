@@ -24,7 +24,6 @@ import rewards from '../../../../../images/rewards/rewards.png';
 import { resetOnboarding } from '../../../../../actions/rewards';
 import BannerAlert from '../../../../../component-library/components/Banners/Banner/variants/BannerAlert';
 import { BannerAlertSeverity } from '../../../../../component-library/components/Banners/Banner';
-import Logger from '../../../../../util/Logger';
 
 const Onboarding5: React.FC = () => {
   const navigation = useNavigation();
@@ -32,7 +31,6 @@ const Onboarding5: React.FC = () => {
   const tw = useTailwind();
   const { optin, optinError } = useRewardsAuth();
   const [referralCode, setReferralCode] = useState('');
-  Logger.log('Rewards optinError', optinError);
 
   const handleSkip = () => {
     // Reset onboarding state so we can jump from step 1 to 5 next time

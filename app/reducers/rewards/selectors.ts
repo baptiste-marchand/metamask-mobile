@@ -30,3 +30,6 @@ export const selectSeasonStatusLoading = (state: RootState) =>
 
 export const selectOnboardingActiveStep = (state: RootState): OnboardingStep =>
   state.rewards.onboardingActiveStep;
+
+export const selectGeoLocation = (state: RootState) =>
+  state.rewards.geoLocation;

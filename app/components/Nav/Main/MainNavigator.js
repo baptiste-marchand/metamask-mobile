@@ -116,6 +116,7 @@ import { Send } from '../../Views/confirmations/components/send';
 import { isSendRedesignEnabled } from '../../Views/confirmations/utils/send';
 import { selectIsEvmNetworkSelected } from '../../../selectors/multichainNetworkController';
 import { useRewardsAuth } from '../../UI/Rewards/hooks/useRewardsAuth';
+import ErrorModal from '../../UI/Rewards/components/ErrorModal';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -251,6 +252,16 @@ const RewardsHome = () => {
 
   return <RewardsNavigator />;
 };
+
+const RewardsModalFlow = () => (
+  <Stack.Navigator mode={'modal'} screenOptions={clearStackNavigatorOptions}>
+    <Stack.Screen name={Routes.REWARDS_VIEW} component={RewardsHome} />
+    <Stack.Screen
+      name={Routes.MODAL.REWARDS_ERROR_MODAL}
+      component={ErrorModal}
+    />
+  </Stack.Navigator>
+);
 
 /* eslint-disable react/prop-types */
 const BrowserFlow = (props) => (
@@ -629,7 +640,7 @@ const HomeTabs = () => {
         <Tab.Screen
           name={Routes.REWARDS_VIEW}
           options={options.rewards}
-          component={RewardsHome}
+          component={RewardsModalFlow}
           layout={({ children }) => <UnmountOnBlur>{children}</UnmountOnBlur>}
         />
       ) : (

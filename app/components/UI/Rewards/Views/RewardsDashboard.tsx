@@ -19,7 +19,6 @@ import { useTheme } from '../../../../util/theme';
 import { REWARDS_VIEW_SELECTORS } from './RewardsView.constants';
 import SegmentedControl from '../../../../component-library/components-temp/SegmentedControl';
 import { ButtonSize } from '../../../../component-library/components/Buttons/Button/Button.types';
-import { useRewardsSyncWithEngine } from '../hooks/useRewardsSyncWithEngine';
 import { setActiveTab } from '../../../../actions/rewards';
 import Routes from '../../../../constants/navigation/Routes';
 import { Alert } from 'react-native';
@@ -32,9 +31,6 @@ const RewardsDashboard: React.FC = () => {
   const { colors } = useTheme();
   const dispatch = useDispatch();
   const { activeTab, subscriptionId } = useRewardsStore();
-
-  // Sync rewards controller state with UI store
-  useRewardsSyncWithEngine();
 
   // Set navigation title
   useEffect(() => {

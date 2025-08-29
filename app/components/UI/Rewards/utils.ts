@@ -29,7 +29,10 @@ export const handleRewardsErrorMessage = (error: unknown) => {
     return SOLANA_SIGNUP_NOT_SUPPORTED;
   }
 
-  if (message.includes('data service not available')) {
+  if (
+    message.includes('data service not available') ||
+    message.includes('Network request failed')
+  ) {
     return 'Service is not available at the moment. Please try again shortly.';
   }
   return message;

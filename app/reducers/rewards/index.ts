@@ -24,6 +24,9 @@ export interface RewardsState {
 
   // Onboarding state
   onboardingActiveStep: OnboardingStep;
+
+  // Geolocation state
+  geoLocation: string | null;
 }
 
 export const initialState: RewardsState = {
@@ -37,6 +40,7 @@ export const initialState: RewardsState = {
   balanceRefereePortion: 0,
   balanceUpdatedAt: null,
   onboardingActiveStep: OnboardingStep.STEP_1,
+  geoLocation: null,
 };
 
 interface RehydrateAction extends Action<'persist/REHYDRATE'> {
@@ -105,6 +109,10 @@ const rewardsSlice = createSlice({
     resetOnboarding: (state) => {
       state.onboardingActiveStep = OnboardingStep.STEP_1;
     },
+
+    setGeoLocation: (state, action: PayloadAction<string | null>) => {
+      state.geoLocation = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase('persist/REHYDRATE', (state, action: RehydrateAction) => {
@@ -129,6 +137,7 @@ export const {
   resetRewardsState,
   setOnboardingActiveStep,
   resetOnboarding,
+  setGeoLocation,
 } = rewardsSlice.actions;
 
 export default rewardsSlice.reducer;

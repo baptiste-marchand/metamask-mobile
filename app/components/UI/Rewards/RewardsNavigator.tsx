@@ -1,13 +1,12 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { useSelector } from 'react-redux';
 import Routes from '../../../constants/navigation/Routes';
 import { useRewardsAuth } from './hooks/useRewardsAuth';
 import Logger from '../../../util/Logger';
 import OnboardingNavigator from './OnboardingNavigator';
 import RewardsDashboard from './Views/RewardsDashboard';
-import { selectOnboardingActiveStep } from '../../../reducers/rewards/selectors';
 import ReferralRewardsView from './Views/RewardsReferralView';
+import { useRewardsSyncWithEngine } from './hooks';
 
 const Stack = createStackNavigator();
 
@@ -18,8 +17,8 @@ interface RewardsNavigatorProps {
 const RewardsNavigator: React.FC<RewardsNavigatorProps> = () => {
   const { isOptIn, isLoading, currentAccount, subscription } = useRewardsAuth();
 
-  // Get onboarding state
-  const activeStep = useSelector(selectOnboardingActiveStep);
+  // Sync rewards controller state with UI store
+  useRewardsSyncWithEngine();
 
   // Show loading state or a loading component while checking auth
   if (isLoading) {
@@ -30,7 +29,6 @@ const RewardsNavigator: React.FC<RewardsNavigatorProps> = () => {
     isOptIn,
     currentAccount,
     subscription,
-    activeStep,
   });
 
   // Determine initial route based on auth state and onboarding state

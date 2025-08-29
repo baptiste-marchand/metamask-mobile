@@ -89,6 +89,7 @@ const Routes = {
     MAX_BROWSER_TABS_MODAL: 'MaxBrowserTabsModal',
     DEEP_LINK_MODAL: 'DeepLinkModal',
     MULTICHAIN_ACCOUNT_DETAIL_ACTIONS: 'MultichainAccountDetailActions',
+    REWARDS_ERROR_MODAL: 'RewardsErrorModal',
   },
   ONBOARDING: {
     ROOT_NAV: 'OnboardingRootNav',

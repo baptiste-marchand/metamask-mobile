@@ -99,16 +99,12 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
         address,
       });
 
-      // Use rewards data service directly
-      const rewardsDataService = Engine.context.RewardsDataService;
-      if (!rewardsDataService) {
-        throw new Error('Rewards data service not available');
-      }
-
-      Logger.log('Rewards: Generating challenge...');
-      const challengeResponse = await rewardsDataService.generateChallenge({
-        address,
-      });
+      const challengeResponse = await Engine.controllerMessenger.call(
+        'RewardsDataService:generateChallenge',
+        {
+          address,
+        },
+      );
 
       // Try different encoding approaches to handle potential character issues
       let hexMessage;
@@ -129,7 +125,7 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
         });
 
       Logger.log('Rewards: Submitting optin with signature...');
-      await rewardsDataService.optin({
+      await Engine.controllerMessenger.call('RewardsDataService:optin', {
         challengeId: challengeResponse.id,
         signature,
       });
@@ -148,12 +144,12 @@ export const useRewardsAuth = (): UseRewardsAuthResult => {
   const handleLogout = useCallback(async () => {
     try {
       setLogoutLoading(true);
-      const rewardsDataService = Engine.context.RewardsDataService;
-      if (!rewardsDataService) {
-        throw new Error('Rewards data service not available');
-      }
-      const subscriptionId = subscription?.id;
-      await rewardsDataService.logout(subscriptionId);
+
+      const subscriptionId = subscription?.id || '';
+      await Engine.controllerMessenger.call(
+        'RewardsDataService:logout',
+        subscriptionId,
+      );
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);

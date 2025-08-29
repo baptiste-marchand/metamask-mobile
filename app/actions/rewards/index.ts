@@ -6,6 +6,7 @@ export {
   resetRewardsState,
   resetOnboarding,
   setOnboardingActiveStep,
+  setGeoLocation,
 } from '../../reducers/rewards';
 
 export type { RewardsState } from '../../reducers/rewards';
